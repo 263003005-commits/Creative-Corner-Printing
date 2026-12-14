@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Creative Corner Printing – Funds Dashboard</title>
+<meta name="claude:search" content="Cash-source dashboard for a small printing shop in Bangladesh. Shows cash, bKash, Nagad, corporate settlements, family advances and savings transfers, how much cash is truly available, and unpaid invoices kept separate. Looks like a clean finance summary with cards and bar charts.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mu:#667085;--bd:#e3e6ea;--c1:#1f7a5c;--c2:#d6336c;--c3:#e8590c;--c4:#1c6ed5;--c5:#b8860b;--c6:#7048e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--card:#1b222b;--tx:#e8ecf1;--mu:#98a2b3;--bd:#2c3642;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 Arial,Helvetica,sans-serif;padding:16px;max-width:980px;margin:auto}
+h1{font-size:20px;margin:4px 0}p.s{color:var(--mu);margin:0 0 14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.c b{display:block;font-size:22px}.c span{color:var(--mu);font-size:12px}
+h2{font-size:15px;margin:0 0 10px}
+.row{display:grid;grid-template-columns:150px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar{height:14px;border-radius:4px}.t{font-size:11px;color:var(--mu)}
+.days{display:flex;align-items:flex-end;gap:4px;height:150px;overflow-x:auto}
+.d{flex:1;min-width:22px;display:flex;flex-direction:column-reverse;height:100%;justify-content:flex-start}
+.d i{display:block}.d em{font-style:normal;font-size:10px;color:var(--mu);text-align:center;margin-top:3px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;flex:1}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;margin-top:8px}.lg u{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;text-decoration:none}
+.tb{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left}
+.w{color:var(--c3);font-weight:bold}.note{font-size:12px;color:var(--mu)}
+</style></head><body>
+<h1>Creative Corner Printing – where our funds come from</h1>
+<p class="s" id="sub"></p>
+<div class="g" id="cards"></div>
+<div class="c" style="margin-bottom:14px"><h2>Cash received by source</h2><div id="src"></div></div>
+<div class="c" style="margin-bottom:14px"><h2>Daily cash received</h2><div class="days" id="days"></div><div class="lg" id="lg"></div></div>
+<div class="c" style="margin-bottom:14px"><h2>Unpaid customer invoices (receivables – not cash)</h2><div class="tb"><table id="inv"></table></div></div>
+<p class="note">Earned = cash, bKash, Nagad and corporate settlements. The family advance is owed back, and a savings transfer is our own money moved, so neither counts as earnings. Unpaid invoices are tracked separately and never added to available cash. Expenses are not included. Sample data for 1–14 Dec 2026.</p>
+<script>
+const D={"tot": {"Walk-in cash": 165650, "bKash": 105150, "Nagad": 40050, "Corporate credit settlement": 145000, "Family investor advance": 40000, "Savings transfer": 25000}, "days": {"12-01": {"Walk-in cash": 13100, "bKash": 5900, "Nagad": 4500, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-02": {"Walk-in cash": 17300, "bKash": 4600, "Nagad": 2450, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-03": {"Walk-in cash": 19500, "bKash": 10850, "Nagad": 2600, "Corporate credit settlement": 45000, "Family investor advance": 0, "Savings transfer": 0}, "12-05": {"Walk-in cash": 13650, "bKash": 11450, "Nagad": 2350, "Corporate credit settlement": 0, "Family investor advance": 40000, "Savings transfer": 0}, "12-06": {"Walk-in cash": 20600, "bKash": 10450, "Nagad": 3350, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-07": {"Walk-in cash": 9450, "bKash": 5100, "Nagad": 4750, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-08": {"Walk-in cash": 14350, "bKash": 4850, "Nagad": 3500, "Corporate credit settlement": 62000, "Family investor advance": 0, "Savings transfer": 0}, "12-09": {"Walk-in cash": 10150, "bKash": 11050, "Nagad": 4700, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 25000}, "12-10": {"Walk-in cash": 9750, "bKash": 11200, "Nagad": 2750, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-12": {"Walk-in cash": 11850, "bKash": 11450, "Nagad": 2350, "Corporate credit settlement": 38000, "Family investor advance": 0, "Savings transfer": 0}, "12-13": {"Walk-in cash": 16350, "bKash": 11450, "Nagad": 4500, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}, "12-14": {"Walk-in cash": 9600, "bKash": 6800, "Nagad": 2250, "Corporate credit settlement": 0, "Family investor advance": 0, "Savings transfer": 0}}, "inv": [["INV-1004", "Alpha Traders", "2026-11-10", 45000, 45000], ["INV-1007", "Delta Pharma", "2026-11-18", 62000, 62000], ["INV-1010", "Sea Bank Ltd", "2026-11-25", 38000, 38000], ["INV-1011", "Meghna Foods", "2026-11-05", 54000, 0], ["INV-1012", "Alpha Traders", "2026-12-02", 33000, 10000], ["INV-1013", "Orbit Telecom", "2026-12-06", 71000, 0], ["INV-1014", "Delta Pharma", "2026-12-10", 29000, 0]], "repaid": 10000};const S=Object.keys(D.tot),C=["--c1","--c2","--c3","--c4","--c5","--c6"];
+const f=n=>"৳"+Math.round(n).toLocaleString("en-US"),T=Object.values(D.tot).reduce((a,b)=>a+b,0);
+const earned=S.slice(0,4).reduce((a,s)=>a+D.tot[s],0),adv=D.tot[S[4]],owed=adv-D.repaid,avail=T-adv;
+const open=D.inv.map(i=>({...i,b:i[3]-i[4],age:Math.floor((new Date("2026-12-14")-new Date(i[2]))/864e5)})).filter(i=>i.b>0);
+const rec=open.reduce((a,i)=>a+i.b,0);
+document.getElementById("sub").textContent="As of 14 Dec 2026 · 1–14 Dec receipts";
+const cd=[["Total cash received",T,"all six sources"],["Earned operating receipts",earned,(earned/T*100).toFixed(1)+"% of cash in"],["Available, our own money",avail,"cash in minus family advance"],["Advance owed to investor",owed,f(D.repaid)+" already repaid"],["Open receivables",rec,"not cash, not available"]];
+document.getElementById("cards").innerHTML=cd.map(c=>`<div class="c"><span>${c[0]}</span><b>${f(c[1])}</b><span>${c[2]}</span></div>`).join("");
+const ty=["Earned","Earned","Earned","Earned","Owed back","Own transfer"];
+document.getElementById("src").innerHTML=S.map((s,i)=>`<div class="row"><div>${s}<div class="t">${ty[i]}</div></div><div><div class="bar" style="width:${D.tot[s]/Math.max(...Object.values(D.tot))*100}%;background:var(${C[i]})"></div></div><div>${f(D.tot[s])}<div class="t">${(D.tot[s]/T*100).toFixed(1)}%</div></div></div>`).join("");
+const mx=Math.max(...Object.values(D.days).map(o=>Object.values(o).reduce((a,b)=>a+b,0)));
+document.getElementById("days").innerHTML=Object.entries(D.days).map(([k,o])=>`<div class="col"><div class="d" style="height:120px">${S.map((s,i)=>`<i title="${s}: ${f(o[s]||0)}" style="height:${(o[s]||0)/mx*100}%;background:var(${C[i]})"></i>`).join("")}</div><em>${k.slice(3)}</em></div>`).join("");
+document.getElementById("lg").innerHTML=S.map((s,i)=>`<span><u style="background:var(${C[i]})"></u>${s}</span>`).join("");
+document.getElementById("inv").innerHTML="<tr><th>Invoice</th><th>Client</th><th>Balance</th><th>Days open</th></tr>"+open.sort((a,b)=>b.age-a.age).map(i=>`<tr><td>${i[0]}</td><td>${i[1]}</td><td>${f(i.b)}</td><td class="${i.age>30?"w":""}">${i.age}${i.age>30?" · overdue":""}</td></tr>`).join("");
+</script></body></html>
